@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Card</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #e0eafc;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      background: linear-gradient(135deg, #74ebd5, #9face6);
+      border-radius: 20px;
+      padding: 30px 20px;
+      width: 280px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: white;
+      border-radius: 25px;
+      padding: 5px 10px;
+      margin-bottom: 20px;
+    }
+
+    .search-box input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      outline: none;
+      color: white;
+      font-size: 14px;
+    }
+
+
+    .search-box input::placeholder {
+      color: #bbbbbb;
+    }
+
+    .search-box button {
+      background: rgb(17, 38, 63);
+      border: none;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+    }
+
+    img {
+      height: 5rem;
+    }
+
+    .icon {
+      font-size: 50px;
+      margin: 10px 0;
+    }
+
+    .temp {
+      font-size: 36px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .city {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    .details {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    .details div {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    input[type="text"] {
+      background-color: rgb(255, 255, 255);
+      color: black;
+    }
+
+    .weather {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <!-- Search Box -->
+    <div class="search-box">
+      <input id="inpCity" type="text" placeholder="enter city name">
+      <button id="btn">🔍</button>
+    </div>
+
+    <!-- Weather Info -->
+    <div class="weather">
+      <img src="./weatherIcon/Storm.png" alt="">
+
+      <div class="temp">0°C</div>
+      <div class="city">City Name</div>
+
+      <!-- Details -->
+      <div class="details">
+        <div>
+          <span>💧</span>
+          <span id="Humidity">0%</span>
+          <span>Humidity</span>
+        </div>
+        <div>
+          <span>💨</span>
+          <span id="WindSpeed">0 km/h</span>
+          <span>Wind Speed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const btn = document.querySelector("#btn");
+    const inpCity = document.querySelector("#inpCity");
+    const weatherIcon = document.querySelector("img");
+
+
+    const apiKey = "685b44d159582a522c50c83eccda2396";
+    const apiUrl = `https://api.openweathermap.org/data/2.5/weather?units=metric&q=`;
+
+    async function checkWeather(city) {
+      const res = await fetch(apiUrl + city + `&appid=${apiKey}`);
+      const data = await res.json();
+      console.log(data);
+
+      document.querySelector(".city").innerHTML = data.name;
+      document.querySelector(".temp").innerHTML = Math.round(data.main.temp) + "°C";
+      document.querySelector("#Humidity").innerHTML = data.main.humidity + '%';
+      document.querySelector("#WindSpeed").innerHTML = data.wind.speed + 'km/h';
+
+
+      if (data.weather[0].main == 'Clouds') {
+        weatherIcon.src = "./weatherIcon/Clouds.png"
+      }
+      else if (data.weather[0].main == 'Clear') {
+        weatherIcon.src = "./weatherIcon/Clear.png"
+      }
+      else if (data.weather[0].main == 'Storm') {
+        weatherIcon.src = "./weatherIcon/Storm.png"
+      }
+      else if (data.weather[0].main == 'Snowflake') {
+        weatherIcon.src = "./weatherIcon/Snowflake.png"
+      }
+      else if (data.weather[0].main == 'Foggy') {
+        weatherIcon.src = "./weatherIcon/Foggy.png"
+      }
+      else if (data.weather[0].main == 'Drizzle') {
+        weatherIcon.src = "./weatherIcon/Drizzle.png"
+      }
+      else if (data.weather[0].main == 'Air-pollution') {
+        weatherIcon.src = "./weatherIcon/Air-pollution.png"
+      }
+      else if (data.weather[0].main == 'Rain') {
+        weatherIcon.src = "./weatherIcon/Rain.png"
+      }
+      document.querySelector('.weather').style.display = "block"
+
+    }
+
+    btn.addEventListener("click", () => {
+
+      if (inpCity.value.trim() === "") {
+        alert("Please Enter City Name!");
+      } else {
+        checkWeather(inpCity.value);
+        inpCity.value = "";
+      }
+
+    })
+
+  </script>
+
+</body>
+
+
+</html>
